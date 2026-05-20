@@ -692,7 +692,8 @@ export class MercatorTransform implements ITransform {
         // calcMatrices hasn't run yet
         if (!this._pixelMatrixInverse) return 1;
 
-        const coord = this.screenPointToMercatorCoordinate(new Point(0, 0));
+        const top = Math.max(0, this._helper._height / 2 - getMercatorHorizon(this));  // the y coordinate of where the horizon starts.
+        const coord = this.screenPointToMercatorCoordinate(new Point(this._helper._width / 2, top));
         const p = [coord.x * this.worldSize, coord.y * this.worldSize, 0, 1] as vec4;
         const topPoint = vec4.transformMat4(p, p, this._pixelMatrix);
         return topPoint[3] / this._helper.cameraToCenterDistance;
